@@ -1,79 +1,824 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Website pribadi Muhammad Zainul Wathoni, mahasiswa Sistem Informasi.">
-  <title>Muhammad Zainul Wathoni | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Website pribadi Muhammad Zainul Wathoni, mahasiswa Sistem Informasi Universitas Hamzanwadi.">
+
+<title>Muhammad Zainul Wathoni | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================
+   RESET
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: #080808;
+    color: #ffffff;
+    font-family: "DM Sans", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ==========================
+   BACKGROUND FOTO BATMAN
+========================== */
+
+.background-photo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("./5497507-batman-a-portrait-radiance.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.35;
+    filter: grayscale(100%);
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* LAPISAN HITAM TRANSPARAN */
+
+.shade {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.48);
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* ==========================
+   HEADER
+========================== */
+
+.top {
+    position: relative;
+    z-index: 3;
+
+    width: 90%;
+    max-width: 1100px;
+    height: 75px;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.brand {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: #999999;
+}
+
+.top nav {
+    display: flex;
+    gap: 28px;
+}
+
+.top nav a {
+    color: #cccccc;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.top nav a:hover {
+    color: #ffffff;
+}
+
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero {
+    position: relative;
+    z-index: 2;
+
+    min-height: 650px;
+    padding: 50px 20px 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 800px;
+}
+
+
+/* ==========================
+   WELCOME TEXT
+========================== */
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #cccccc;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+}
+
+.eyebrow span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: white;
+
+    box-shadow: 0 0 10px white;
+}
+
+
+/* ==========================
+   FOTO PROFIL
+========================== */
+
+.profile-wrap {
+    position: relative;
+
+    width: 165px;
+    height: 165px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-ring {
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 50%;
+
+    animation: rotate 12s linear infinite;
+}
+
+.profile-ring::before {
+    content: "";
+
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    background: white;
+    border-radius: 50%;
+
+    top: 20px;
+    right: 20px;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 3px solid white;
+
+    background: #191919;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+}
+
+
+/* ==========================
+   PERKENALAN
+========================== */
+
+.hello {
+    color: #cccccc;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    letter-spacing: -2px;
+
+    text-shadow: 0 5px 25px #000000;
+}
+
+
+/* ==========================
+   ANIMASI TEKS BERJALAN
+========================== */
+
+.moving-line {
+    min-height: 38px;
+    margin-top: 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(16px, 2.4vw, 21px);
+    font-weight: 600;
+}
+
+.prefix {
+    color: #aaaaaa;
+}
+
+.moving-text {
+    color: #ffffff;
+
+    border-bottom: 1px solid white;
+    padding-bottom: 4px;
+}
+
+.caret {
+    color: white;
+    animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* ==========================
+   DESKRIPSI
+========================== */
+
+.description {
+    max-width: 540px;
+
+    margin: 20px auto;
+
+    color: #cccccc;
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.description strong {
+    color: white;
+}
+
+
+/* ==========================
+   SOSIAL MEDIA
+========================== */
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+
+    gap: 13px;
+
+    margin: 25px 0;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #080808;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    transform: translateY(-6px);
+    background: #cccccc;
+}
+
+
+/* ==========================
+   KONTAK
+========================== */
+
+.contact-text {
+    color: #cccccc;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.contact-text p {
+    margin: 5px 0;
+}
+
+.contact-text a {
+    border-bottom: 1px solid #777777;
+}
+
+.contact-text a:hover {
+    color: white;
+}
+
+
+/* ==========================
+   ABOUT ME
+========================== */
+
+.about {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 660px;
+
+    margin: auto;
+    padding: 45px 0 80px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.section-label {
+    color: #aaaaaa;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.about h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+
+    margin: 18px 0;
+}
+
+.about p {
+    color: #bbbbbb;
+
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer {
+    position: relative;
+    z-index: 2;
+
+    padding: 20px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+
+    color: #888888;
+    font-size: 10px;
+}
+
+
+/* ==========================
+   RESPONSIVE MOBILE
+========================== */
+
+@media (max-width: 600px) {
+
+    .top {
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .top nav {
+        gap: 13px;
+    }
+
+    .top nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding: 35px 15px 50px;
+    }
+
+    .profile-wrap {
+        width: 145px;
+        height: 145px;
+    }
+
+    .profile-photo {
+        width: 132px;
+        height: 132px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .moving-line {
+        font-size: 16px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .background-photo {
+        background-position: center;
+    }
+
+    .about h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* ==========================
+   REDUCE MOTION
+========================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
 </head>
+
+
 <body>
 
-    <div class="background-photo"></div>
-    <div class="shade"></div>
+<!-- BACKGROUND FOTO BATMAN -->
 
-    <!-- Isi website kamu -->
+<div class="background-photo"></div>
 
-  <header class="top">
-    <a class="brand" href="#home">Muhammad Zainul Wathoni<span>.</span></a>
+<div class="shade"></div>
+
+
+<!-- HEADER -->
+
+<header class="top">
+
+    <a class="brand" href="#home">
+        Muhammad Zainul Wathoni<span>.</span>
+    </a>
+
     <nav>
-      <a href="#home">Home</a>
-      <a href="#about">Tentang</a>
-      <a href="#social">Kontak</a>
+        <a href="#home">Home</a>
+        <a href="#about">Tentang</a>
+        <a href="#social">Kontak</a>
     </nav>
-  </header>
 
-  <main id="home" class="hero">
+</header>
+
+
+<!-- HALAMAN UTAMA -->
+
+<main id="home" class="hero">
+
     <div class="hero-content">
-      <p class="eyebrow"><span></span> WELCOME TO MY PERSONAL WEBSITE</p>
 
-      <div class="profile-wrap">
-        <div class="profile-ring"></div>
-        <img class="profile-photo" src="file_00000000b4b872099c5d93ccd20f5e84.png" alt="Foto profil Muhammad Zainul Wathoni"
-             onerror="this.onerror=null;this.src='avatar.svg';">
-      </div>
+        <p class="eyebrow">
+            <span></span>
+            WELCOME TO MY PERSONAL WEBSITE
+        </p>
 
-      <p class="hello">Halo, perkenalkan saya</p>
-      <h1>Muhammad Zainul Wathoni</h1>
-      <div class="moving-line">
-        <span class="prefix">Mahasiswa</span>
-        <span id="movingText" class="moving-text">Sistem Informasi</span>
-        <span class="caret">|</span>
-      </div>
-      <p class="description">
-        Biasa dipanggil <strong>Oni</strong>. Selamat Datang di website pribadi saya.
-        Mari terhubung dan berbagi cerita.
-      </p>
 
-      <div class="social-icons" id="social">
-        <a href="https://facebook.com/mzwathoni" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">f</a>
-        <a href="https://instagram.com/mzwathoni" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">◎</a>
-        <a href="http://wa.me/+6285955198578" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">◉</a>
-      </div>
+        <!-- FOTO PROFIL -->
 
-      <div class="contact-text">
-        <p>Universitas Hamzanwadi · Program Studi Sistem Informasi</p>
-        <p>Pancor Bermi, Indonesia</p>
-        <p><a href="mailto:mzwathoni@gmail.com">mzwathoni@gmail.com</a></p>
-      </div>
+        <div class="profile-wrap">
+
+            <div class="profile-ring"></div>
+
+            <img
+                class="profile-photo"
+                src="./file_00000000b4b872099c5d93ccd20f5e84.png"
+                alt="Foto profil Muhammad Zainul Wathoni"
+                onerror="this.onerror=null;this.src='./avatar.svg';"
+            >
+
+        </div>
+
+
+        <!-- PERKENALAN -->
+
+        <p class="hello">
+            Halo, perkenalkan saya
+        </p>
+
+        <h1>
+            Muhammad Zainul Wathoni
+        </h1>
+
+
+        <!-- TEKS BERJALAN -->
+
+        <div class="moving-line">
+
+            <span class="prefix">Mahasiswa</span>
+
+            <span id="movingText" class="moving-text">
+                Sistem Informasi
+            </span>
+
+            <span class="caret">|</span>
+
+        </div>
+
+
+        <!-- DESKRIPSI -->
+
+        <p class="description">
+
+            Biasa dipanggil <strong>Oni</strong>.
+
+            Selamat datang di website pribadi saya.
+
+            Saya merupakan mahasiswa Universitas Hamzanwadi
+            yang tertarik pada teknologi, pemrograman,
+            pengembangan website, dan desain antarmuka.
+
+            Mari terhubung dan berbagi cerita.
+
+        </p>
+
+
+        <!-- SOSIAL MEDIA -->
+
+        <div class="social-icons" id="social">
+
+            <a
+                href="https://facebook.com/mzwathoni"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+            >
+                f
+            </a>
+
+            <a
+                href="https://instagram.com/mzwathoni"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+            >
+                ◎
+            </a>
+
+            <a
+                href="https://wa.me/6285955198578"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+            >
+                ◉
+            </a>
+
+        </div>
+
+
+        <!-- INFORMASI KONTAK -->
+
+        <div class="contact-text">
+
+            <p>
+                Universitas Hamzanwadi · Program Studi Sistem Informasi
+            </p>
+
+            <p>
+                Pancor Bermi, Indonesia
+            </p>
+
+            <p>
+                <a href="mailto:mzwathoni@gmail.com">
+                    mzwathoni@gmail.com
+                </a>
+            </p>
+
+        </div>
+
     </div>
-  </main>
 
-  <section class="about" id="about">
-    <p class="section-label">ABOUT ME</p>
-    <h2>Simple, focused, and always learning.</h2>
-    <p>
-      Saya adalah mahasiswa Sistem Informasi di Universitas Hamzanwadi.
-      Saya tertarik pada teknologi, pemrograman, pengembangan website,
-      dan desain antarmuka. Saya senang mempelajari hal baru dan mengembangkan kemampuan.
+</main>
+
+
+<!-- ABOUT ME -->
+
+<section class="about" id="about">
+
+    <p class="section-label">
+        ABOUT ME
     </p>
-  </section>
 
-  <footer>© <span id="year"></span> Muhammad Zainul Wathoni · Made with care.</footer>
+    <h2>
+        Simple, focused, and always learning.
+    </h2>
 
-  <script src="script.js"></script>
+    <p>
+
+        Saya adalah Muhammad Zainul Wathoni,
+        biasa dipanggil Oni.
+
+        Saya merupakan mahasiswa Program Studi
+        Sistem Informasi di Universitas Hamzanwadi.
+
+        Saya tertarik pada teknologi, pemrograman,
+        pengembangan website, dan desain antarmuka.
+
+        Saya senang mempelajari hal baru,
+        mengembangkan kemampuan, dan menciptakan
+        karya digital.
+
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    © <span id="year"></span>
+
+    Muhammad Zainul Wathoni · Made with care.
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ==========================
+   ANIMASI TEKS MENGETIK
+========================== */
+
+const phrases = [
+
+    "Sistem Informasi",
+
+    "Universitas Hamzanwadi",
+
+    "Information Systems Student",
+
+    "Web Development Enthusiast"
+
+];
+
+const movingText =
+    document.getElementById("movingText");
+
+let phraseIndex = 0;
+let letterIndex = 0;
+let deleting = false;
+
+
+function animateText() {
+
+    const currentPhrase = phrases[phraseIndex];
+
+    movingText.textContent =
+        currentPhrase.substring(0, letterIndex);
+
+
+    if (!deleting && letterIndex < currentPhrase.length) {
+
+        letterIndex++;
+
+        setTimeout(animateText, 100);
+
+    }
+
+    else if (deleting && letterIndex > 0) {
+
+        letterIndex--;
+
+        setTimeout(animateText, 50);
+
+    }
+
+    else {
+
+        deleting = !deleting;
+
+        if (!deleting) {
+
+            phraseIndex =
+                (phraseIndex + 1) % phrases.length;
+
+        }
+
+        setTimeout(
+            animateText,
+            deleting ? 1200 : 400
+        );
+
+    }
+
+}
+
+animateText();
+
+
+/* ==========================
+   TAHUN OTOMATIS
+========================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
