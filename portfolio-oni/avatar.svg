@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172e62"/><stop offset="1" stop-color="#080e1b"/></linearGradient>
+ <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315cf5"/><stop offset="1" stop-color="#14234b"/></linearGradient>
+</defs>
+<rect width="600" height="760" fill="url(#bg)"/>
+<circle cx="300" cy="285" r="180" fill="#315cf5" opacity=".13"/>
+<path d="M95 760c12-154 85-241 205-241s193 87 205 241" fill="url(#shirt)"/>
+<path d="M211 485c17 43 47 68 89 68s72-25 89-68l-15-60H226z" fill="#9a5e45"/>
+<ellipse cx="300" cy="303" rx="116" ry="151" fill="#b97859"/>
+<path d="M183 292c-14-118 39-186 128-186 92 0 139 64 119 185-18-37-30-81-34-117-48 38-123 51-205 42-1 30-3 55-8 76z" fill="#151b2a"/>
+<path d="M211 301c-8 16-7 40 3 53" stroke="#8d503d" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M386 301c8 16 7 40-3 53" stroke="#8d503d" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="258" cy="312" rx="9" ry="6" fill="#171923"/><ellipse cx="342" cy="312" rx="9" ry="6" fill="#171923"/>
+<path d="M276 377q24 17 48 0" stroke="#713c36" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M235 270q22-14 43 0M322 270q22-14 43 0" stroke="#30202a" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="300" y="700" fill="#c9d8ff" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" letter-spacing="5">YOUR PHOTO HERE</text>
+</svg>

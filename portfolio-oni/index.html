@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi Muhammad Zainul Wathoni (Oni), mahasiswa Sistem Informasi.">
+  <title>Oni | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Oni, kembali ke beranda"><span class="brand-mark">O</span><span>ONI<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">Tentang</a>
+        <a href="#skills" class="nav-link">Keahlian</a>
+        <a href="#projects" class="nav-link">Proyek</a>
+        <a href="#contact" class="nav-link nav-contact">Hubungi Saya <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="status-dot"></span> TERBUKA UNTUK BELAJAR & BERKOLABORASI</div>
+          <p class="hello">Halo, perkenalkan saya</p>
+          <h1>Muhammad Zainul<br><span>Wathoni.</span></h1>
+          <div class="role-line">Saya seorang <span id="typedRole">Mahasiswa Sistem Informasi</span><span class="typing-cursor">|</span></div>
+          <p class="hero-description">Biasa dipanggil <strong>Oni</strong>. Saya tertarik pada dunia teknologi, pengembangan website, pemrograman, dan desain antarmuka. Selalu semangat mempelajari hal baru dan mengubah ide menjadi karya digital.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Lihat Proyek <span>↗</span></a>
+            <a class="button button-ghost" href="#contact">Hubungi Saya</a>
+          </div>
+          <div class="hero-meta"><span>📍 Pancor Bermi, Indonesia</span><span class="meta-divider"></span><span>🎓 Sistem Informasi</span></div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="photo-frame">
+            <div class="photo-topline"><span>PROFILE / 001</span><span class="live-dot"></span></div>
+            <img id="profilePhoto" src="foto.jpg" alt="Foto profil Muhammad Zainul Wathoni" onerror="this.onerror=null;this.src='avatar.svg';">
+            <div class="photo-caption"><span class="caption-label">IDENTITY</span><strong>Oni<span>.</span></strong><small>Information Systems Student</small></div>
+          </div>
+          <div class="floating-card card-code"><span class="float-icon">&lt;/&gt;</span><div><strong>Creative Mind</strong><small>Build · Learn · Create</small></div></div>
+          <div class="floating-card card-location"><span class="location-icon">✦</span><div><strong>Indonesia</strong><small>Based in Lombok</small></div></div>
+          <div class="visual-glow"></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> GULIR UNTUK MELIHAT</a>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-kicker">01 / TENTANG SAYA</p><h2>Mengenal saya <span>lebih dekat.</span></h2></div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead">Saya percaya bahwa teknologi bukan hanya tentang kode, tetapi juga tentang bagaimana menciptakan solusi yang bermanfaat.</p>
+            <p>Nama saya Muhammad Zainul Wathoni, biasa dipanggil Oni. Saya merupakan mahasiswa Program Studi Sistem Informasi di Universitas Hamzanwadi. Saya senang mengeksplorasi teknologi informasi, membuat program, merancang tampilan aplikasi, dan mengembangkan kemampuan secara bertahap.</p>
+            <p>Melalui portofolio ini, saya ingin mendokumentasikan proses belajar, pengalaman, serta karya yang sedang dan telah saya kerjakan.</p>
+            <a class="text-link" href="#contact">Mari terhubung <span>↗</span></a>
+          </div>
+          <div class="info-panel reveal">
+            <div class="info-row"><span>Nama</span><strong>Muhammad Zainul Wathoni</strong></div>
+            <div class="info-row"><span>Panggilan</span><strong>Oni</strong></div>
+            <div class="info-row"><span>Pendidikan</span><strong>Universitas Hamzanwadi</strong></div>
+            <div class="info-row"><span>Program Studi</span><strong>Sistem Informasi</strong></div>
+            <div class="info-row"><span>Minat</span><strong>Web, Programming, UI/UX</strong></div>
+            <div class="info-row"><span>Domisili</span><strong>Pancor Bermi, Indonesia</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-kicker">02 / KEMAMPUAN</p><h2>Hal yang sedang <span>saya pelajari.</span></h2><p class="section-subtitle">Beberapa bidang yang saya minati dan terus kembangkan.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-number">01</div><div class="skill-symbol">HTML</div><h3>HTML</h3><p>Menyusun struktur dan konten halaman website.</p><div class="skill-track"><span style="width:75%"></span></div></article>
+          <article class="skill-card reveal"><div class="skill-number">02</div><div class="skill-symbol">CSS</div><h3>CSS</h3><p>Mengatur tata letak, warna, dan tampilan responsif.</p><div class="skill-track"><span style="width:65%"></span></div></article>
+          <article class="skill-card reveal"><div class="skill-number">03</div><div class="skill-symbol">JS</div><h3>JavaScript</h3><p>Membangun interaksi dan fungsi dinamis pada website.</p><div class="skill-track"><span style="width:45%"></span></div></article>
+          <article class="skill-card reveal"><div class="skill-number">04</div><div class="skill-symbol">Py</div><h3>Python</h3><p>Mempelajari logika pemrograman dan pengolahan data.</p><div class="skill-track"><span style="width:60%"></span></div></article>
+          <article class="skill-card reveal"><div class="skill-number">05</div><div class="skill-symbol">SQL</div><h3>MySQL</h3><p>Membuat, mengelola, dan mengambil data dari database.</p><div class="skill-track"><span style="width:55%"></span></div></article>
+          <article class="skill-card reveal"><div class="skill-number">06</div><div class="skill-symbol">UI</div><h3>UI/UX Design</h3><p>Merancang antarmuka yang jelas dan mudah digunakan.</p><div class="skill-track"><span style="width:60%"></span></div></article>
+        </div>
+        <p class="skill-note">* Persentase merupakan gambaran kemampuan yang dapat kamu sesuaikan dengan tingkat penguasaan sebenarnya.</p>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal"><p class="section-kicker">03 / PORTOFOLIO</p><h2>Karya dan <span>proyek pilihan.</span></h2><p class="section-subtitle">Contoh proyek pembelajaran yang dapat dikembangkan dan dilengkapi dengan hasil karya asli.</p></div>
+        <div class="projects-grid">
+          <article class="project-card reveal"><div class="project-art art-one"><span class="art-label">01 / WEB DESIGN</span><div class="mini-window"><div class="mini-dots">● ● ●</div><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-boxes"><b></b><b></b><b></b></div></div></div><div class="project-info"><div class="project-tags"><span>HTML</span><span>CSS</span></div><h3>Personal Portfolio</h3><p>Website pribadi untuk memperkenalkan profil, keahlian, dan karya.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-two"><span class="art-label">02 / UI UX</span><div class="campus-card"><span>H</span><strong>Hamzanwadi<br>Connect</strong><small>Campus Information</small></div></div><div class="project-info"><div class="project-tags"><span>Figma</span><span>UI/UX</span></div><h3>Hamzanwadi Connect</h3><p>Konsep desain aplikasi layanan dan informasi akademik kampus.</p></div></article>
+          <article class="project-card reveal"><div class="project-art art-three"><span class="art-label">03 / PROGRAMMING</span><div class="terminal"><span>Python / System</span><code>&gt; data_barang()<br>&gt; transaksi()<br><b>Program ready_</b></code></div></div><div class="project-info"><div class="project-tags"><span>Python</span><span>Database</span></div><h3>Sistem Pengolahan Data</h3><p>Contoh sistem sederhana untuk mengelola data barang dan transaksi.</p></div></article>
+        </div>
+        <p class="project-note">Catatan: proyek di atas adalah contoh berdasarkan bidang pembelajaran. Ganti deskripsi dan tambahkan tautan demo setelah proyek aslinya tersedia.</p>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-box reveal">
+        <p class="section-kicker">04 / KONTAK</p>
+        <h2>Punya ide menarik?<br><span>Mari berbincang.</span></h2>
+        <p>Saya terbuka untuk berdiskusi, belajar bersama, dan berkolaborasi dalam proyek yang positif.</p>
+        <a class="button button-primary" href="mailto:emailkamu@gmail.com">Kirim Email <span>↗</span></a>
+        <div class="social-links">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <small class="contact-hint">Ganti alamat email dan tautan media sosial dengan akun milikmu.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">O</span><span>ONI<span class="brand-dot">.</span></span></a><p>Dirancang dan dibuat dengan semangat belajar. © <span id="year"></span> Oni.</p><a href="#home" class="back-top">Kembali ke atas ↑</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
