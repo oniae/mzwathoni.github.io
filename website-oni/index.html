@@ -539,37 +539,6 @@ footer {
 <!-- MUSIK LATAR LOFI / CHILL -->
 <audio id="backgroundMusic" src="./music.mp3" loop preload="auto"></audio>
 
-<div class="music-control" id="musicControl">
-  <button type="button" id="musicButton" aria-label="Putar musik">▶</button>
-  <div class="music-label">
-    <strong>LOFI / CHILL</strong>
-    <span id="musicStatus">MENYIAPKAN MUSIK...</span>
-  </div>
-</div>
-
-<style>
-.music-control {
-  position: fixed; right: 22px; bottom: 22px; z-index: 9999;
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 15px 9px 9px; color: #fff;
-  background: rgba(15,15,15,.94);
-  border: 1px solid rgba(255,255,255,.35);
-  border-radius: 40px; box-shadow: 0 8px 30px rgba(0,0,0,.45);
-  backdrop-filter: blur(10px);
-}
-.music-control button {
-  width: 39px; height: 39px; border: 0; border-radius: 50%;
-  background: #fff; color: #080808; font-size: 15px; cursor: pointer;
-}
-.music-label { display: flex; flex-direction: column; gap: 3px; }
-.music-label strong { font-size: 10px; letter-spacing: 1px; }
-.music-label span { color: #aaa; font-size: 9px; }
-@media (max-width: 600px) {
-  .music-control { right: 14px; bottom: 14px; }
-}
-</style>
-
-
 <!-- BACKGROUND FOTO BATMAN -->
 
 <div class="background-photo"></div>
@@ -856,48 +825,27 @@ document.getElementById("year").textContent =
 
 
 <script>
-/* Coba putar musik saat halaman dibuka.
-   Jika browser memblokir autoplay bersuara, tekan tombol ▶ sekali. */
+/* Autoplay musik tanpa tombol.
+   Catatan: browser dapat memblokir autoplay yang memiliki suara. */
 (() => {
   const audio = document.getElementById("backgroundMusic");
-  const button = document.getElementById("musicButton");
-  const status = document.getElementById("musicStatus");
-  if (!audio || !button || !status) return;
+  if (!audio) return;
 
   audio.volume = 0.35;
+  audio.loop = true;
 
-  function update(playing, message) {
-    button.textContent = playing ? "Ⅱ" : "▶";
-    button.setAttribute("aria-label", playing ? "Jeda musik" : "Putar musik");
-    status.textContent = message || (playing ? "SEDANG DIPUTAR" : "KLIK UNTUK PUTAR");
+  // Coba mulai otomatis ketika halaman selesai dimuat.
+  const startMusic = () => {
+    audio.play().catch(() => {
+      // Autoplay bersuara diblokir oleh browser; tidak ada tombol yang ditampilkan.
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startMusic, { once: true });
+  } else {
+    startMusic();
   }
-
-  async function playMusic() {
-    try {
-      await audio.play();
-      update(true, "SEDANG DIPUTAR");
-    } catch (error) {
-      update(false, "KLIK UNTUK AKTIFKAN");
-    }
-  }
-
-  button.addEventListener("click", () => {
-    if (audio.paused) {
-      playMusic();
-    } else {
-      audio.pause();
-      update(false, "MUSIK DIJEDA");
-    }
-  });
-
-  audio.addEventListener("error", () => update(false, "FILE MUSIC.MP3 TIDAK DITEMUKAN"));
-  audio.addEventListener("play", () => update(true));
-  audio.addEventListener("pause", () => {
-    if (audio.currentTime > 0) update(false, "MUSIK DIJEDA");
-  });
-
-  // Percobaan autoplay saat halaman dimuat.
-  playMusic();
 })();
 </script>
 
