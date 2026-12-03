@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#555"/><stop offset="1" stop-color="#111"/></linearGradient></defs>
+<rect width="500" height="500" fill="url(#g)"/><circle cx="250" cy="190" r="100" fill="#888"/>
+<path d="M65 500c15-145 75-210 185-210s170 65 185 210" fill="#333"/>
+<path d="M155 190c-5-95 35-140 100-140 75 0 110 50 95 140-20-25-25-65-30-90-45 35-105 45-160 35z" fill="#171717"/>
+<circle cx="215" cy="195" r="7" fill="#222"/><circle cx="285" cy="195" r="7" fill="#222"/>
+<path d="M230 240q20 14 40 0" stroke="#333" stroke-width="6" fill="none" stroke-linecap="round"/>
+<text x="250" y="455" text-anchor="middle" font-family="Arial" font-size="16" fill="#eee">YOUR PROFILE PHOTO</text></svg>

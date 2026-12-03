@@ -1,0 +1,173 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f6f6f6;
+  background: #080808;
+  font-family: "DM Sans", Arial, sans-serif;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+.background-photo {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image: url("background-photo.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  opacity: .17;
+  filter: grayscale(100%);
+  transform: scale(1.035);
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, rgba(0,0,0,.68), rgba(0,0,0,.80) 55%, #080808 100%);
+}
+.top {
+  width: min(1100px, 90%);
+  height: 76px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.brand {
+  font: 700 21px "Space Grotesk", sans-serif;
+  letter-spacing: 2px;
+}
+.brand span { color: #aaa; }
+.top nav { display: flex; gap: 28px; }
+.top nav a { color: #c8c8c8; font-size: 12px; transition: color .2s; }
+.top nav a:hover { color: white; }
+.hero {
+  min-height: 650px;
+  padding: 48px 20px 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.hero-content { width: min(760px, 100%); }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #bdbdbd;
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  margin: 0 0 24px;
+}
+.eyebrow span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #eee; box-shadow: 0 0 10px #fff;
+}
+.profile-wrap {
+  width: 158px; height: 158px;
+  margin: 0 auto 24px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.profile-ring {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 50%;
+  animation: rotate 12s linear infinite;
+}
+.profile-ring::before {
+  content: "";
+  position: absolute;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: white; top: 18px; right: 20px;
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+.profile-photo {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 3px solid rgba(255,255,255,.9);
+  background: #191919;
+  box-shadow: 0 12px 45px rgba(0,0,0,.7);
+}
+.hello { color: #c6c6c6; font-size: 15px; margin: 0 0 8px; }
+h1 {
+  margin: 0;
+  font: 700 clamp(30px, 5.2vw, 53px)/1.13 "Space Grotesk", sans-serif;
+  letter-spacing: -1.7px;
+  text-shadow: 0 4px 25px #000;
+}
+.moving-line {
+  min-height: 35px;
+  margin-top: 15px;
+  font: 600 clamp(16px, 2.4vw, 21px) "Space Grotesk", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.prefix { color: #bcbcbc; }
+.moving-text { color: #fff; border-bottom: 1px solid #aaa; padding-bottom: 3px; }
+.caret { color: white; animation: blink .7s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.description {
+  max-width: 530px;
+  margin: 17px auto 22px;
+  color: #c1c1c1;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.description strong { color: white; }
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+.social-icons a {
+  display: grid;
+  place-items: center;
+  width: 43px; height: 43px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #101010;
+  font: 700 23px Arial, sans-serif;
+  transition: transform .2s, background .2s;
+}
+.social-icons a:hover { transform: translateY(-5px); background: #cfcfcf; }
+.contact-text { color: #c7c7c7; font-size: 12px; line-height: 1.55; }
+.contact-text p { margin: 5px 0; }
+.contact-text a { border-bottom: 1px solid #777; }
+.about {
+  width: min(660px, 88%);
+  margin: 0 auto;
+  padding: 35px 0 80px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+.section-label { color: #999; font-size: 9px; letter-spacing: 2px; }
+.about h2 { font: 600 23px "Space Grotesk", sans-serif; }
+.about > p:last-child { color: #aaa; font-size: 12px; line-height: 1.9; }
+footer {
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: #777;
+  font-size: 10px;
+}
+@media (max-width: 600px) {
+  .top { height: 65px; }
+  .top nav { gap: 14px; }
+  .top nav a { font-size: 10px; }
+  .hero { min-height: 620px; padding-top: 35px; }
+  .profile-wrap { width: 138px; height: 138px; }
+  .profile-photo { width: 130px; height: 130px; }
+  h1 { font-size: 34px; }
+  .description { font-size: 12px; }
+  .background-photo { background-position: center; }
+}
