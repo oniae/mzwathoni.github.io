@@ -1,173 +1,484 @@
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+
+/* =================================
+   WEBSITE PORTOFOLIO ONI
+   BLACK MINIMALIST DESIGN
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: #f6f6f6;
-  background: #080808;
-  font-family: "DM Sans", Arial, sans-serif;
-  overflow-x: hidden;
+    min-height: 100vh;
+    color: #f6f6f6;
+    background: #080808;
+    font-family: "DM Sans", Arial, sans-serif;
+    overflow-x: hidden;
 }
-a { color: inherit; text-decoration: none; }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =================================
+   BACKGROUND FOTO BESAR
+================================= */
+
 .background-photo {
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  background-image: url("5497507-batman-a-portrait-radiance.jpg");
-  background-size: cover;
-  background-position: center 35%;
-  opacity: .1;
-  filter: grayscale(100%);
-  transform: scale(1.035);
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("5497507-batman-a-portrait-radiance.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.30;
+    filter: grayscale(100%);
+
+    pointer-events: none;
 }
+
+/* LAPISAN HITAM TRANSPARAN */
+
 .shade {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(180deg, rgba(0,0,0,.68), rgba(0,0,0,.80) 55%, #080808 100%);
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    pointer-events: none;
 }
+
+/* =================================
+   HEADER / NAVIGATION
+================================= */
+
 .top {
-  width: min(1100px, 90%);
-  height: 76px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,.12);
+    position: relative;
+    z-index: 2;
+
+    width: min(1100px, 90%);
+    height: 76px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255,255,255,.12);
 }
+
 .brand {
-  font: 700 21px "Space Grotesk", sans-serif;
-  letter-spacing: 2px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
-.brand span { color: #aaa; }
-.top nav { display: flex; gap: 28px; }
-.top nav a { color: #c8c8c8; font-size: 12px; transition: color .2s; }
-.top nav a:hover { color: white; }
+
+.brand span {
+    color: #aaa;
+}
+
+.top nav {
+    display: flex;
+    gap: 28px;
+}
+
+.top nav a {
+    color: #c8c8c8;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.top nav a:hover {
+    color: white;
+}
+
+/* =================================
+   HERO / HALAMAN UTAMA
+================================= */
+
 .hero {
-  min-height: 650px;
-  padding: 48px 20px 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+    position: relative;
+    z-index: 2;
+
+    min-height: 650px;
+    padding: 48px 20px 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
 }
-.hero-content { width: min(760px, 100%); }
+
+.hero-content {
+    width: min(760px, 100%);
+}
+
+/* TEKS PEMBUKA */
+
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  color: #bdbdbd;
-  font-size: 9px;
-  letter-spacing: 2.2px;
-  margin: 0 0 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #bdbdbd;
+    font-size: 9px;
+    letter-spacing: 2.2px;
+
+    margin-bottom: 24px;
 }
+
 .eyebrow span {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: #eee; box-shadow: 0 0 10px #fff;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+
+    background: white;
+    box-shadow: 0 0 10px white;
 }
+
+/* =================================
+   FOTO PROFIL TENGAH
+================================= */
+
 .profile-wrap {
-  width: 158px; height: 158px;
-  margin: 0 auto 24px;
-  position: relative;
-  display: grid;
-  place-items: center;
+    width: 158px;
+    height: 158px;
+
+    margin: 0 auto 24px;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
 }
+
+/* LINGKARAN ANIMASI */
+
 .profile-ring {
-  position: absolute;
-  inset: -8px;
-  border: 1px solid rgba(255,255,255,.58);
-  border-radius: 50%;
-  animation: rotate 12s linear infinite;
+    position: absolute;
+    inset: -8px;
+
+    border: 1px solid rgba(255,255,255,.58);
+    border-radius: 50%;
+
+    animation: rotate 12s linear infinite;
 }
+
 .profile-ring::before {
-  content: "";
-  position: absolute;
-  width: 8px; height: 8px; border-radius: 50%;
-  background: white; top: 18px; right: 20px;
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: white;
+
+    top: 18px;
+    right: 20px;
 }
-@keyframes rotate { to { transform: rotate(360deg); } }
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* FOTO UTAMA */
+
 .profile-photo {
-  width: 150px; height: 150px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
-  border: 3px solid rgba(255,255,255,.9);
-  background: #191919;
-  box-shadow: 0 12px 45px rgba(0,0,0,.7);
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 3px solid white;
+
+    background: #191919;
+
+    box-shadow: 0 12px 45px rgba(0,0,0,.7);
 }
-.hello { color: #c6c6c6; font-size: 15px; margin: 0 0 8px; }
+
+/* =================================
+   PERKENALAN NAMA
+================================= */
+
+.hello {
+    color: #c6c6c6;
+    font-size: 15px;
+
+    margin-bottom: 8px;
+}
+
 h1 {
-  margin: 0;
-  font: 700 clamp(30px, 5.2vw, 53px)/1.13 "Space Grotesk", sans-serif;
-  letter-spacing: -1.7px;
-  text-shadow: 0 4px 25px #000;
+    margin: 0;
+
+    font-size: clamp(30px, 5.2vw, 53px);
+    font-weight: 700;
+    line-height: 1.13;
+
+    letter-spacing: -1.7px;
+
+    text-shadow: 0 4px 25px #000;
+
 }
+
+/* =================================
+   ANIMASI TEKS PRODI
+================================= */
+
 .moving-line {
-  min-height: 35px;
-  margin-top: 15px;
-  font: 600 clamp(16px, 2.4vw, 21px) "Space Grotesk", sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+    min-height: 35px;
+    margin-top: 15px;
+
+    font-size: clamp(16px, 2.4vw, 21px);
+    font-weight: 600;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
 }
-.prefix { color: #bcbcbc; }
-.moving-text { color: #fff; border-bottom: 1px solid #aaa; padding-bottom: 3px; }
-.caret { color: white; animation: blink .7s step-end infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+
+.prefix {
+    color: #bcbcbc;
+}
+
+.moving-text {
+    color: white;
+
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 3px;
+}
+
+.caret {
+    color: white;
+
+    animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* =================================
+   DESKRIPSI DIRI
+================================= */
+
 .description {
-  max-width: 530px;
-  margin: 17px auto 22px;
-  color: #c1c1c1;
-  font-size: 13px;
-  line-height: 1.8;
+    max-width: 530px;
+
+    margin: 17px auto 22px;
+
+    color: #c1c1c1;
+
+    font-size: 13px;
+    line-height: 1.8;
 }
-.description strong { color: white; }
+
+.description strong {
+    color: white;
+}
+
+/* =================================
+   SOSIAL MEDIA
+================================= */
+
 .social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 20px 0 24px;
+    display: flex;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 20px 0 24px;
 }
+
 .social-icons a {
-  display: grid;
-  place-items: center;
-  width: 43px; height: 43px;
-  border-radius: 50%;
-  background: #f5f5f5;
-  color: #101010;
-  font: 700 23px Arial, sans-serif;
-  transition: transform .2s, background .2s;
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #f5f5f5;
+    color: #101010;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    transition: 0.3s;
 }
-.social-icons a:hover { transform: translateY(-5px); background: #cfcfcf; }
-.contact-text { color: #c7c7c7; font-size: 12px; line-height: 1.55; }
-.contact-text p { margin: 5px 0; }
-.contact-text a { border-bottom: 1px solid #777; }
+
+.social-icons a:hover {
+    transform: translateY(-5px);
+    background: #cfcfcf;
+}
+
+/* =================================
+   INFORMASI KONTAK
+================================= */
+
+.contact-text {
+    color: #c7c7c7;
+
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.contact-text p {
+    margin: 5px 0;
+}
+
+.contact-text a {
+    border-bottom: 1px solid #777;
+}
+
+.contact-text a:hover {
+    color: white;
+}
+
+/* =================================
+   ABOUT ME
+================================= */
+
 .about {
-  width: min(660px, 88%);
-  margin: 0 auto;
-  padding: 35px 0 80px;
-  text-align: center;
-  border-top: 1px solid rgba(255,255,255,.13);
+    position: relative;
+    z-index: 2;
+
+    width: min(660px, 88%);
+
+    margin: 0 auto;
+
+    padding: 35px 0 80px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,.13);
 }
-.section-label { color: #999; font-size: 9px; letter-spacing: 2px; }
-.about h2 { font: 600 23px "Space Grotesk", sans-serif; }
-.about > p:last-child { color: #aaa; font-size: 12px; line-height: 1.9; }
+
+.section-label {
+    color: #999;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.about h2 {
+    font-size: 23px;
+    font-weight: 600;
+
+    margin: 15px 0;
+}
+
+.about > p:last-child {
+    color: #aaa;
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
 footer {
-  padding: 20px;
-  text-align: center;
-  border-top: 1px solid rgba(255,255,255,.1);
-  color: #777;
-  font-size: 10px;
+    position: relative;
+    z-index: 2;
+
+    padding: 20px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(255,255,255,.1);
+
+    color: #777;
+    font-size: 10px;
 }
+
+/* =================================
+   RESPONSIVE TABLET DAN HP
+================================= */
+
 @media (max-width: 600px) {
-  .top { height: 65px; }
-  .top nav { gap: 14px; }
-  .top nav a { font-size: 10px; }
-  .hero { min-height: 620px; padding-top: 35px; }
-  .profile-wrap { width: 138px; height: 138px; }
-  .profile-photo { width: 130px; height: 130px; }
-  h1 { font-size: 34px; }
-  .description { font-size: 12px; }
-  .background-photo { background-position: center; }
+
+    .top {
+        height: 65px;
+    }
+
+    .top nav {
+        gap: 14px;
+    }
+
+    .top nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 620px;
+        padding-top: 35px;
+    }
+
+    .profile-wrap {
+        width: 138px;
+        height: 138px;
+    }
+
+    .profile-photo {
+        width: 130px;
+        height: 130px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .background-photo {
+        background-position: center;
+    }
+
+}
+
+/* =================================
+   ANIMASI HALUS
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
