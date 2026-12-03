@@ -16,7 +16,7 @@ a { color: inherit; text-decoration: none; }
   background-image: url("5497507-batman-a-portrait-radiance.jpg");
   background-size: cover;
   background-position: center 35%;
-  opacity: .17;
+  opacity: .1;
   filter: grayscale(100%);
   transform: scale(1.035);
 }
